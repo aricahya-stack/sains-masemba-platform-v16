@@ -1,0 +1,57 @@
+PANDUAN DEPLOY VERCEL - SAINS MASEMBA v16
+
+Masalah yang diperbaiki:
+- Error Vercel: npm error Exit handler never called!
+- Error Command "npm install --prefix=../.." exited with 1
+
+Penyebab paling sering:
+Install Command di Vercel masih memakai pola lama:
+  npm install --prefix=../..
+Pola ini rawan gagal pada npm/Vercel monorepo.
+
+Setting Vercel yang disarankan:
+
+A. Jika deploy aplikasi SISWA
+1. Root Directory: apps/siswa
+2. Install Command:
+   cd ../.. && npm ci --no-audit --no-fund
+3. Build Command:
+   cd ../.. && npm run db:generate && npm run build -w @sh/siswa
+4. Framework Preset: Next.js
+
+B. Jika deploy aplikasi GURU
+1. Root Directory: apps/guru
+2. Install Command:
+   cd ../.. && npm ci --no-audit --no-fund
+3. Build Command:
+   cd ../.. && npm run db:generate && npm run build -w @sh/guru
+4. Framework Preset: Next.js
+
+C. Jika deploy aplikasi SUPER ADMIN
+1. Root Directory: apps/super-admin
+2. Install Command:
+   cd ../.. && npm ci --no-audit --no-fund
+3. Build Command:
+   cd ../.. && npm run db:generate && npm run build -w @sh/super-admin
+4. Framework Preset: Next.js
+
+D. Jika deploy aplikasi ORANG TUA
+1. Root Directory: apps/orang-tua
+2. Install Command:
+   cd ../.. && npm ci --no-audit --no-fund
+3. Build Command:
+   cd ../.. && npm run db:generate && npm run build -w @sh/orang-tua
+4. Framework Preset: Next.js
+
+PENTING:
+- Hapus Install Command lama di Vercel yang berisi:
+  npm install --prefix=../..
+- Gunakan Node.js 20.x.
+- Versi npm di package.json sudah dikunci ke npm 10.x agar lebih stabil daripada npm 11.x di Vercel.
+- Pastikan Environment Variables DATABASE_URL, DIRECT_URL, AUTH_SECRET, dan variabel lain yang diperlukan sudah diisi di Vercel.
+
+Perintah lokal:
+  npm ci
+  npm run db:generate
+  npm run build:siswa
+
